@@ -1,3 +1,19 @@
+#!/usr/bin/env python3
+
+import os
+import subprocess
+import sys
+
+# Path to the virtual environment's activate script
+venv_activate = "/path/to/venv/bin/activate"
+
+# Check if the script is already running in the virtual environment
+if not os.getenv("VIRTUAL_ENV"):
+    # If not, activate the virtual environment and re-run the script
+    subprocess.call(f". {venv_activate} && python3 {' '.join(sys.argv)}", shell=True)
+    sys.exit()
+
+
 import os
 import io
 import argparse
@@ -5,13 +21,9 @@ from PIL import Image, ImageOps
 from pypdf import PdfWriter, PdfReader
 
 # --- CONFIGURATION ---
-DEFAULT_OUTPUT_FOLDER = "/home/jonas/Decrypted/active/uni/upload_files"
+DEFAULT_OUTPUT_FOLDER = "/path/to/upload_files"
 ALIASES = {
-    "ana": "vonOertzen_Spier_Tamussino",
-    "la": "Ditschkuß_vonOertzen_Zimmermann",
-    "alma": "Formby_vonOertzen",
-    "bere": "vonOertzen"
-    # Add more aliases manually here
+    "ana": "analysis"
 }
 
 
